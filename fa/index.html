@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>آموزش: ساخت وب‌سایت با Claude Code و GSD</title>
+  <meta name="description" content="آموزشی ساده برای ساخت و انتشار یک پروژهٔ وب با Claude Code، GSD، GitHub و Vercel.">
+  <!-- Police persane Vazirmatn -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="alternate" hreflang="fr" href="/">
+  <link rel="alternate" hreflang="en" href="/en/">
+</head>
+<body>
+<div class="page">
+  <!-- فهرست -->
+  <nav>
+    <div class="langs"><a href="/">FR</a><a href="/en/">EN</a><a class="on" href="/fa/">فارسی</a></div>
+    <strong>فهرست</strong>
+    <ol>
+      <li><a href="#power">چرا GSD همه‌چیز را عوض می‌کند</a></li>
+      <li><a href="#principle">اصل کار</a></li>
+      <li><a href="#tools">ابزارها</a></li>
+      <li><a href="#stack">انتخاب فناوری</a></li>
+      <li><a href="#gsd">ساخت پروژه با GSD</a></li>
+      <li><a href="#secrets">اطلاعات محرمانه: ‎.env.local</a></li>
+      <li><a href="#local">آزمایش روی localhost:3000</a></li>
+      <li><a href="#git">GitHub و push</a></li>
+      <li><a href="#vercel">انتشار با Vercel</a></li>
+      <li><a href="#evolve">توسعهٔ بعدی: quick یا milestone</a></li>
+      <li><a href="#tokens">محدودیت توکن‌ها</a></li>
+      <li><a href="#independence">وابسته نبودن به یک هوش مصنوعی</a></li>
+      <li><a href="#cheatsheet">خلاصهٔ دستورها</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <header>
+      <h1>ساخت وب‌سایت با Claude Code و GSD</h1>
+      <p>آموزشی کوتاه برای رسیدن از یک ایده به یک سایت آنلاین: یک هوش مصنوعی که کد می‌نویسد، یک روش که کار را منظم نگه می‌دارد، GitHub که تاریخچه را نگه می‌دارد و Vercel که سایت را منتشر می‌کند. مثال اصلی این آموزش <b>salsaloca2k26</b> است، سایت یک انجمن سالسا در استراسبورگ که کاملاً به همین روش ساخته شده است.</p>
+    </header>
+
+    <!-- 1 -->
+    <section id="power">
+      <h2><span class="num">۱</span>چرا GSD همه‌چیز را عوض می‌کند</h2>
+      <p>Claude Code به‌تنهایی برنامه‌نویس بسیار خوبی است، اما حافظهٔ کوتاهی دارد. در یک پروژهٔ طولانی، گفت‌وگو پر می‌شود، تصمیم‌های اول کار فراموش می‌شوند و کیفیت پایین می‌آید. GSD (<i>Get Shit Done</i>) این مشکل را با یک ایدهٔ ساده حل می‌کند: <b>پروژه با فایل‌ها هدایت می‌شود، نه با گفت‌وگو.</b></p>
+      <table>
+        <tr><th>آنچه GSD می‌آورد</th><th>در عمل</th></tr>
+        <tr><td>حافظهٔ دائمی</td><td>چشم‌انداز، نیازمندی‌ها، تصمیم‌ها و پیشرفت کار در پوشهٔ <code>.planning/</code> نوشته می‌شوند. بین دو جلسهٔ کاری چیزی گم نمی‌شود.</td></tr>
+        <tr><td>زمینهٔ همیشه تازه</td><td>هر کار به یک ایجنت تازه سپرده می‌شود که فقط همان چیزی را می‌خواند که لازم دارد: کیفیت در کار اول و کار صدم یکسان است.</td></tr>
+        <tr><td>یک تیم متخصص</td><td>پژوهشگر، برنامه‌ریز، برنامه‌نویس، بازبین، رفع‌کنندهٔ خطا، بازرس امنیتی… هرکدام نقش خودش را دارد.</td></tr>
+        <tr><td>کار موازی</td><td>کارهای مستقل هم‌زمان و در چند موج کدنویسی می‌شوند.</td></tr>
+        <tr><td>کنترل کیفیت داخلی</td><td>برنامه‌ها پیش از کدنویسی بررسی می‌شوند و نتیجه پس از آن (تست، بازبینی کد).</td></tr>
+        <tr><td>تاریخچهٔ تمیز</td><td>هر کار = یک commit. همه‌چیز قابل پیگیری و قابل بازگشت است.</td></tr>
+      </table>
+      <div class="box ex"><b>به زبان اعداد، در salsaloca</b>
+        <ul>
+          <li>نسخهٔ v1.0: ۴ فاز، ۱۶ برنامه، ۱۳۲ commit، حدود ۱۴٬۸۰۰ خط TypeScript</li>
+          <li>نسخهٔ v1.1: ۵ فاز (فرم ثبت‌نام، پرداخت Stripe، پنل مدیریت، فاکتور PDF، کارهای زمان‌بندی‌شده) که همه در یک روز (۱۸ مه ۲۰۲۶) تمام شدند</li>
+          <li>در مجموع: ۵ نسخه و ۱۹ فاز، با هدایت یک نفر، اغلب از روی گوشی</li>
+        </ul>
+      </div>
+      <div class="box tip"><b>تقسیم نقش‌ها</b>شما: تصمیم می‌گیرید، آزمایش می‌کنید، تأیید می‌کنید. GSD و Claude: برنامه‌ریزی، کدنویسی، بررسی و مستندسازی.</div>
+    </section>
+
+    <!-- 2 -->
+    <section id="principle">
+      <h2><span class="num">۲</span>اصل کار</h2>
+      <p>دیگر خط‌به‌خط کد نمی‌نویسید: آنچه را می‌خواهید <b>توصیف</b> می‌کنید و هوش مصنوعی کد را می‌نویسد. خطر این است که هوش مصنوعی به هر سمتی برود، تصمیم‌ها را فراموش کند یا چیزی را که کار می‌کرد خراب کند. GSD جلوی این را می‌گیرد.</p>
+      <table>
+        <tr><th>نقش</th><th>ابزار</th><th>تشبیه</th></tr>
+        <tr><td>نوشتن کد</td><td>Claude Code</td><td>برنامه‌نویس</td></tr>
+        <tr><td>روش کار</td><td>GSD (Get Shit Done)</td><td>مدیر پروژه</td></tr>
+        <tr><td>حافظه و تاریخچه</td><td>Git + GitHub</td><td>بایگانی</td></tr>
+        <tr><td>آنلاین کردن سایت</td><td>Vercel</td><td>میزبان</td></tr>
+      </table>
+      <div class="box ex"><b>مثال salsaloca</b>یک سایت کامل Next.js (معرفی، وبلاگ، تقویم، گالری‌ها، عضویت با پرداخت Stripe، پنل مدیریت، حسابداری) که در ۵ نسخهٔ پی‌درپی (v1.0 تا v1.4) تحویل داده شد، بدون اینکه کد با دست نوشته شود.</div>
+    </section>
+
+    <!-- 3 -->
+    <section id="tools">
+      <h2><span class="num">۳</span>ابزارها</h2>
+      <h3>Claude Code</h3>
+      <p>دستیاری که در ترمینال اجرا می‌شود. فایل‌های شما را می‌خواند، دستور اجرا می‌کند و کد می‌نویسد. با Node.js نصب می‌شود:</p>
+<pre><code>npm install -g @anthropic-ai/claude-code
+cd my-project
+claude          <span class="c"># starts the assistant in the project folder</span></code></pre>
+      <h3>GSD</h3>
+      <p>مجموعه‌ای از دستورها (<code>/gsd-...</code>) که داخل Claude Code تایپ می‌کنید. پروژه را به مراحل تقسیم می‌کند و هرچه تصمیم گرفته شود را در پوشهٔ <code>.planning/</code> می‌نویسد: فایل‌های متنی ساده که هر کسی (انسان یا هوش مصنوعی) می‌تواند بخواند.</p>
+      <h3>کجا کار کنیم؟</h3>
+      <p>روی رایانهٔ خودتان، یا روی یک <b>VPS</b> (سروری اجاره‌ای که همیشه روشن است). salsaloca روی یک VPS توسعه داده می‌شود و از روی گوشی هدایت می‌شود: یک دستور می‌فرستید، Claude روی سرور کار می‌کند و شما نتیجه را آنلاین می‌بینید.</p>
+      <h3>حساب‌هایی که باید بسازید</h3>
+      <ul>
+        <li><b>Claude</b> (اشتراک Pro یا Max) برای Claude Code</li>
+        <li><b>GitHub</b> برای نگهداری کد</li>
+        <li><b>Vercel</b> (برای شروع رایگان)، متصل به GitHub</li>
+      </ul>
+    </section>
+
+    <!-- 4 -->
+    <section id="stack">
+      <h2><span class="num">۴</span>انتخاب فناوری</h2>
+      <p>فناوری درست، ساده‌ترین فناوری‌ای است که نیاز را پوشش دهد. وقتی با هوش مصنوعی کار می‌کنید، فناوری‌های <b>پرکاربرد</b> را هم انتخاب کنید: آن‌ها را بهتر می‌شناسد و کمتر اشتباه می‌کند.</p>
+      <table>
+        <tr><th>نیاز</th><th>فناوری پیشنهادی</th><th>مثال</th></tr>
+        <tr><td>صفحهٔ اطلاع‌رسانی، آموزش، رزومه، صفحهٔ فرود</td><td>HTML + CSS ساده</td><td>همین آموزش</td></tr>
+        <tr><td>سایت با محتوا، فرم و صفحه‌های پویا</td><td>Next.js (React + TypeScript)</td><td>salsaloca</td></tr>
+        <tr><td>محتوایی که فرد غیربرنامه‌نویس ویرایش می‌کند</td><td>+ یک CMS (Sanity)</td><td>وبلاگ و تقویم salsaloca</td></tr>
+        <tr><td>داده‌هایی که باید ذخیره شوند (اعضا، فروش…)</td><td>+ پایگاه‌دادهٔ PostgreSQL (Supabase) + Prisma</td><td>عضویت‌های salsaloca</td></tr>
+        <tr><td>پرداخت آنلاین</td><td>+ Stripe</td><td>ثبت‌نام‌های salsaloca</td></tr>
+        <tr><td>ایمیل خودکار</td><td>+ Resend</td><td>فاکتورهای salsaloca</td></tr>
+      </table>
+      <div class="box tip"><b>نکته</b>تنهایی انتخاب نکنید: نیازتان را برای Claude توضیح دهید و بخواهید دو یا سه گزینه را با مزایا و معایبشان مقایسه کند. GSD هم در مرحلهٔ پژوهش همین کار را می‌کند.</div>
+    </section>
+
+    <!-- 5 -->
+    <section id="gsd">
+      <h2><span class="num">۵</span>ساخت پروژه با GSD</h2>
+      <p>یک پروژهٔ GSD به <b>milestone</b>ها (نسخه‌ها: v1.0، v1.1…) تقسیم می‌شود، هر milestone به <b>فاز</b>ها، و هر فاز به <b>برنامه</b>ها (کارهای کوچک). هر فاز همیشه همین چرخه را طی می‌کند:</p>
+      <div class="flow">
+        <span>/gsd-new-project</span><i>→</i>
+        <span>/gsd-discuss-phase 1</span><i>→</i>
+        <span>/gsd-plan-phase 1</span><i>→</i>
+        <span>/gsd-execute-phase 1</span><i>→</i>
+        <span>/gsd-verify-work 1</span><i>→</i>
+        <span>next phase…</span>
+      </div>
+      <table>
+        <tr><th>مرحله</th><th>چه اتفاقی می‌افتد</th><th>فایل‌های ساخته‌شده</th></tr>
+        <tr><td><code>/gsd-new-project</code></td><td>Claude دربارهٔ ایده از شما سؤال می‌کند، در صورت نیاز پژوهش می‌کند، نیازمندی‌ها را فهرست می‌کند و نقشهٔ راه پیشنهاد می‌دهد.</td><td><code>PROJECT.md</code>، <code>REQUIREMENTS.md</code>، <code>ROADMAP.md</code>، <code>STATE.md</code></td></tr>
+        <tr><td><code>/gsd-discuss-phase N</code></td><td>نقاط مبهم فاز (طراحی، رفتارها) را روشن می‌کنید.</td><td><code>CONTEXT.md</code></td></tr>
+        <tr><td><code>/gsd-plan-phase N</code></td><td>Claude برنامه‌های دقیق می‌نویسد و سپس یک ایجنت بررسی می‌کند که واقعاً هدف را پوشش دهند.</td><td><code>PLAN.md</code></td></tr>
+        <tr><td><code>/gsd-execute-phase N</code></td><td>ایجنت‌ها هر برنامه را کدنویسی می‌کنند، برای هر کار یک commit در Git.</td><td>کد + <code>SUMMARY.md</code></td></tr>
+        <tr><td><code>/gsd-verify-work N</code></td><td>همراه Claude آزمایش می‌کنید؛ خطاهای پیداشده به اصلاحیه تبدیل می‌شوند.</td><td><code>UAT.md</code></td></tr>
+        <tr><td><code>/gsd-complete-milestone</code></td><td>نسخه بایگانی می‌شود و برای نسخهٔ بعد از نو و تمیز شروع می‌کنید.</td><td><code>milestones/</code></td></tr>
+      </table>
+      <div class="box ex"><b>مثال salsaloca</b>
+        v1.0 نسخهٔ اولیه (۴ فاز، ۱۶ برنامه) ← v1.1 عضویت‌ها (فاز ۵ تا ۹) ← v1.2 تقویم خودکار (فاز ۱۰) ← v1.3 نویسندهٔ وبلاگ (فاز ۱۱ و ۱۲) ← v1.4 حسابداری (فاز ۱۳ تا ۱۹). شمارهٔ فازها از یک نسخه به نسخهٔ بعد ادامه پیدا می‌کند.
+      </div>
+      <h3>فایل دستورالعمل: CLAUDE.md</h3>
+      <p>در ریشهٔ پروژه، یک فایل <code>CLAUDE.md</code> (یا <code>AGENTS.md</code>) قوانین دائمی را نگه می‌دارد: زبان، قراردادها، کارهایی که هرگز نباید انجام شوند. Claude آن را در هر جلسه می‌خواند.</p>
+<pre><code><span class="c"># Example of useful rules</span>
+- Language: Persian, code commented in English
+- Don't change anything without my confirmation
+- Sensitive actions (rm, sudo): always ask first</code></pre>
+      <div class="box tip"><b>ادامهٔ کار پس از وقفه</b><code>/gsd-progress</code> می‌گوید کجای کار هستید و قدم بعدی چیست. <code>/gsd-pause-work</code> و <code>/gsd-resume-work</code> زمینهٔ کار را از یک جلسه به جلسهٔ بعد ذخیره و بازیابی می‌کنند.</div>
+    </section>
+
+    <!-- 6 -->
+    <section id="secrets">
+      <h2><span class="num">۶</span>اطلاعات محرمانه: فایل ‎.env.local</h2>
+      <p>سایت شما برای ارتباط با سرویس‌ها (Stripe، پایگاه‌داده، ایمیل…) به <b>کلید</b> نیاز دارد. این کلیدها به پول و داده‌های شما دسترسی می‌دهند: <b>هرگز</b> نباید روی GitHub قرار بگیرند.</p>
+      <h3>قانون سه فایل</h3>
+      <table>
+        <tr><th>فایل</th><th>محتوا</th><th>روی GitHub فرستاده می‌شود؟</th></tr>
+        <tr><td><code>.env.local</code></td><td>مقدارهای واقعی</td><td>❌ هرگز</td></tr>
+        <tr><td><code>.env.example</code></td><td>نام متغیرها، بدون مقدار</td><td>✅ بله، همان مستندات است</td></tr>
+        <tr><td><code>.gitignore</code></td><td>فهرست فایل‌هایی که Git باید نادیده بگیرد</td><td>✅ بله</td></tr>
+      </table>
+<pre><code><span class="c"># .env.local — stays on your machine</span>
+STRIPE_SECRET_KEY=sk_live_xxxxxxxxxxxx
+SUPABASE_DATABASE_URL=postgresql://...
+RESEND_API_KEY=re_xxxxxxxx
+
+<span class="c"># .env.example — shared, without values</span>
+STRIPE_SECRET_KEY=
+SUPABASE_DATABASE_URL=
+RESEND_API_KEY=
+
+<span class="c"># .gitignore — must contain</span>
+.env
+.env*.local</code></pre>
+      <h3>هماهنگ‌سازی با Vercel</h3>
+      <p>در نسخهٔ نهایی، کلیدها در Vercel نگهداری می‌شوند (Settings ← Environment Variables). برای گرفتن آن‌ها روی رایانهٔ خودتان:</p>
+<pre><code>vercel link                  <span class="c"># links the folder to the Vercel project</span>
+vercel env pull .env.local   <span class="c"># downloads the variables into .env.local</span>
+vercel env add RESEND_API_KEY  <span class="c"># adds a new variable</span></code></pre>
+      <div class="box warn"><b>مراقب باشید</b>
+        <ul>
+          <li>متغیری که با <code>NEXT_PUBLIC_</code> شروع شود برای همه در مرورگر قابل دیدن است: هرگز کلید محرمانه در آن نگذارید.</li>
+          <li>کلید را در نشانی اینترنتی یا پیام نچسبانید (مثلاً نشانی Git به شکل <code>https://x-access-token:ghp_…@github.com/…</code>): در تاریخچه و گزارش‌ها باقی می‌ماند. به‌جای آن از <code>gh auth login</code> استفاده کنید.</li>
+          <li>اگر کلیدی لو رفت: پنهانش نکنید، آن را <b>باطل</b> کنید و کلید تازه بسازید.</li>
+        </ul>
+      </div>
+      <div class="box ex"><b>مثال salsaloca</b>حدود چهل متغیر (Sanity، Supabase، Stripe، Resend، Google Sheets، رمز مدیر به‌صورت هش‌شده، کلید کارهای زمان‌بندی‌شده…). همه در <code>.env.example</code> فهرست شده‌اند و مقدارها فقط در <code>.env.local</code> و در Vercel هستند.</div>
+    </section>
+
+    <!-- 7 -->
+    <section id="local">
+      <h2><span class="num">۷</span>آزمایش روی localhost:3000</h2>
+      <p>پیش از انتشار، روی رایانهٔ خودتان آزمایش می‌کنید. <code>localhost</code> یعنی «همین رایانه» و <code>3000</code> شمارهٔ درگاه (پورت) پیش‌فرض Next.js است.</p>
+<pre><code>npm install      <span class="c"># installs dependencies (once)</span>
+npm run dev      <span class="c"># starts the development server</span>
+<span class="c"># → open http://localhost:3000 in the browser</span></code></pre>
+      <p>هر تغییر در کد فوراً در مرورگر دیده می‌شود. برای توقف: <code>Ctrl + C</code>.</p>
+      <div class="box tip"><b>روی VPS کار می‌کنید؟</b>localhost سرور، رایانهٔ شما نیست. دو راه دارید: تونل SSH (<code>ssh -L 3000:localhost:3000 user@server</code> و بعد باز کردن localhost:3000 روی رایانهٔ خودتان)، یا ساده‌تر، push روی یک شاخه و دیدن <b>پیش‌نمایش Vercel</b> (بخش ۹).</div>
+      <p>پیش از انتشار، بررسی کنید که نسخهٔ نهایی هم ساخته می‌شود:</p>
+<pre><code>npm run build    <span class="c"># if it fails here, it will fail on Vercel</span></code></pre>
+    </section>
+
+    <!-- 8 -->
+    <section id="git">
+      <h2><span class="num">۸</span>GitHub و push</h2>
+      <p><b>Git</b> از پروژهٔ شما «عکس» می‌گیرد (همان <b>commit</b>ها). <b>GitHub</b> این عکس‌ها را آنلاین نگه می‌دارد. <b>push</b> یعنی فرستادن commitهای محلی به GitHub.</p>
+<pre><code>git init                         <span class="c"># starts the history (once)</span>
+gh repo create my-project --public --source=. --push   <span class="c"># creates the GitHub repo</span>
+
+<span class="c"># The everyday cycle</span>
+git add .                        <span class="c"># stages the changed files</span>
+git commit -m "feat: contact page"   <span class="c"># takes the snapshot</span>
+git push                         <span class="c"># sends it to GitHub</span></code></pre>
+      <h3>پیام‌های commit</h3>
+      <p>GSD پیام‌هایی استاندارد و خوانا می‌نویسد: <code>feat:</code> (قابلیت تازه)، <code>fix:</code> (اصلاح خطا)، <code>docs:</code> (مستندات)، <code>test:</code> (تست). همراه با شمارهٔ فاز داخل پرانتز.</p>
+<pre><code>fix(19): WR-04 cumulative balance since the start of the fiscal year
+docs(phase-19): complete phase execution</code></pre>
+      <h3>شاخه‌ها: main و بقیه</h3>
+      <ul>
+        <li><code>main</code> = همان چیزی که آنلاین است. push روی <code>main</code> = انتشار نهایی.</li>
+        <li>هر شاخهٔ دیگر (مثلاً <code>gsd/phase-5-courses</code>) = پیش‌نویس. Vercel برای آن یک سایت پیش‌نمایش جدا می‌سازد.</li>
+      </ul>
+      <div class="box tip"><b>دکمهٔ بازگشت</b>چون هر کار commit خودش را دارد، می‌توانید تمیز به عقب برگردید: <code>/gsd-undo</code> یا <code>git revert</code>. وقتی هوش مصنوعی کد را تغییر می‌دهد، این همان تور ایمنی واقعی است.</div>
+    </section>
+
+    <!-- 9 -->
+    <section id="vercel">
+      <h2><span class="num">۹</span>انتشار با Vercel</h2>
+      <p>Vercel به مخزن GitHub شما وصل می‌شود. از آن به بعد، <b>هر push یک انتشار خودکار را آغاز می‌کند</b>.</p>
+      <table>
+        <tr><th>اگر push کنید روی…</th><th>Vercel می‌سازد…</th></tr>
+        <tr><td><code>main</code></td><td>نسخهٔ نهایی (نشانی اصلی شما)</td></tr>
+        <tr><td>شاخهٔ دیگر</td><td>یک پیش‌نمایش با نشانی موقت، برای آزمایش بدون خطر</td></tr>
+      </table>
+      <h3>اولین انتشار</h3>
+<pre><code>npm install -g vercel
+vercel login
+vercel          <span class="c"># creates the project and a preview</span>
+vercel --prod   <span class="c"># publishes to production</span></code></pre>
+      <p>یا از سایت vercel.com: <i>Add New ← Project ← وارد کردن مخزن GitHub</i>. سپس متغیرهای محیطی (کلیدهای محرمانه) را در تنظیمات پروژه اضافه کنید.</p>
+      <div class="box ex"><b>مثال salsaloca</b>فایل <code>vercel.json</code> <b>کارهای زمان‌بندی‌شده</b> (cron) را هم تعریف می‌کند: یادآوری پرداخت هر صبح، پیگیری ماهانهٔ چک‌ها، انتشار شبانهٔ تقویم. بدون نیاز به مدیریت سرور.</div>
+      <div class="box ex"><b>همین آموزش</b>یک صفحهٔ HTML و یک فایل CSS که با یک دستور روی Vercel منتشر شده‌اند. بدون build و بدون وابستگی.</div>
+    </section>
+
+    <!-- 10 -->
+    <section id="evolve">
+      <h2><span class="num">۱۰</span>توسعهٔ بعدی: quick یا milestone؟</h2>
+      <p>وقتی نسخهٔ اول آنلاین شد، همیشه چیزی برای افزودن هست. GSD دو مسیر پیشنهاد می‌کند:</p>
+      <table>
+        <tr><th></th><th><code>/gsd-quick</code></th><th><code>/gsd-new-milestone</code></th></tr>
+        <tr><td>برای</td><td>تغییری کوچک و روشن</td><td>قابلیتی بزرگ</td></tr>
+        <tr><td>مدت</td><td>چند دقیقه</td><td>چند روز، چند فاز</td></tr>
+        <tr><td>روند</td><td>برنامهٔ کوتاه ← کد ← commit</td><td>پرسش ← پژوهش ← نیازمندی‌ها ← نقشهٔ راه</td></tr>
+        <tr><td>نمونه‌ها در salsaloca</td><td>تقویم در سه برگه، دسته‌بندی‌های وبلاگ، اصلاح عکس‌های رویدادها</td><td>v1.1 عضویت‌ها، v1.4 حسابداری</td></tr>
+      </table>
+<pre><code>/gsd-quick add an Instagram link in the footer
+/gsd-fast fix the typo in the title      <span class="c"># even lighter, no planning</span>
+/gsd-new-milestone                      <span class="c"># starts the next version</span></code></pre>
+      <div class="box tip"><b>قاعدهٔ ساده</b>اگر بتوانید تغییر را در یک جمله توضیح دهید و فقط یکی دو فایل را عوض کند: quick. اگر جدول تازه در پایگاه‌داده، چند صفحه یا تصمیم‌گیری لازم دارد: milestone.</div>
+    </section>
+
+    <!-- 11 -->
+    <section id="tokens">
+      <h2><span class="num">۱۱</span>محدودیت توکن‌ها</h2>
+      <p><b>توکن</b> تکه‌ای از یک کلمه است (تقریباً ۳ تا ۴ حرف). هرچه Claude می‌خواند و می‌نویسد با توکن شمرده می‌شود. دو محدودیت را باید بشناسید:</p>
+      <h3>۱. پنجرهٔ زمینه (context)</h3>
+      <p>این «حافظهٔ کاری» یک گفت‌وگو است. وقتی پر شود، Claude محتوای قدیمی را خلاصه می‌کند و ممکن است جزئیاتی از دست برود. به همین دلیل GSD همه‌چیز را در <code>.planning/</code> می‌نویسد و <b>ایجنت</b>های جداگانه اجرا می‌کند: هر ایجنت با زمینه‌ای تمیز شروع می‌کند و فقط آنچه لازم دارد را می‌خواند.</p>
+      <h3>۲. سهمیهٔ اشتراک</h3>
+      <p>اشتراک‌های Pro و Max برای هر بازهٔ چندساعته یک سقف مصرف دارند، به‌اضافهٔ یک سقف هفتگی. یک فاز کامل GSD (پژوهش + برنامه + اجرا + بررسی) زیاد مصرف می‌کند؛ یک <code>/gsd-quick</code> خیلی کم.</p>
+      <h3>صرفه‌جویی</h3>
+      <ul>
+        <li><code>/gsd-settings</code> ← پروفایل مدل <b>budget</b>: مدل‌های ارزان‌تر برای کارهای ساده (تنظیم salsaloca همین است).</li>
+        <li>وقتی حوزهٔ کار را خوب می‌شناسید، پژوهش را خاموش کنید.</li>
+        <li><code>/clear</code> بین دو کار بی‌ربط: گفت‌وگو از صفر شروع می‌شود و فایل‌های GSD حافظه را نگه می‌دارند.</li>
+        <li>برای هر کار کوچک از <code>/gsd-quick</code> استفاده کنید.</li>
+        <li><code>/usage</code> برای دیدن میزان مصرف.</li>
+      </ul>
+      <div class="box warn"><b>سهمیه تمام شد؟</b>نگران نباشید: همه‌چیز از قبل ذخیره شده است (Git و <code>.planning/</code>). صبر کنید تا بازهٔ زمانی تمدید شود، سپس <code>/gsd-resume-work</code>. اگر خطای 429 (درخواست بیش از حد) دیدید، چند ثانیه بعد و سپس کمی دیرتر دوباره امتحان کنید.</div>
+    </section>
+
+    <!-- 12 -->
+    <section id="independence">
+      <h2><span class="num">۱۲</span>وابسته نبودن به یک هوش مصنوعی</h2>
+      <p>مزیت بزرگ این روش: <b>هیچ‌چیز داخل Claude زندانی نیست</b>. همه‌چیز در فایل‌های متنی استاندارد و روی GitHub است.</p>
+      <table>
+        <tr><th>آنچه نگه می‌دارید</th><th>کجا</th><th>قابل خواندن برای</th></tr>
+        <tr><td>کد</td><td>Git / GitHub</td><td>همه</td></tr>
+        <tr><td>«چرا»ها: تصمیم‌ها، نیازمندی‌ها، نقشهٔ راه</td><td><code>.planning/*.md</code></td><td>هر هوش مصنوعی و هر انسان</td></tr>
+        <tr><td>قوانین پروژه</td><td><code>CLAUDE.md</code> / <code>AGENTS.md</code></td><td>Claude، Codex، Gemini CLI، opencode…</td></tr>
+        <tr><td>فهرست کلیدهای لازم</td><td><code>.env.example</code></td><td>همه</td></tr>
+        <tr><td>تاریخچهٔ هر تغییر</td><td>commitهای Git</td><td>همه</td></tr>
+      </table>
+      <p>اگر Claude در دسترس نباشد (قطعی، قیمت، سهمیه)، مخزن را clone می‌کنید، ابزار دیگری باز می‌کنید و به آن می‌گویید:</p>
+<pre><code>Read AGENTS.md then .planning/PROJECT.md, ROADMAP.md and STATE.md.
+Tell me where the project stands and propose the next step.</code></pre>
+      <p><code>AGENTS.md</code> قالبی باز است که بیشتر دستیارهای کدنویسی آن را می‌شناسند. عادت خوب: <code>CLAUDE.md</code> را یک کپی ساده (یا پیوند) از <code>AGENTS.md</code> کنید.</p>
+      <div class="box ex"><b>در عمل</b>یک سرور می‌تواند چند مدل (Claude، GLM، GPT…) را روی همان پوشه‌ها به کار بگیرد، چون حافظهٔ پروژه در فایل‌هاست، نه در هوش مصنوعی.</div>
+    </section>
+
+    <!-- 13 -->
+    <section id="cheatsheet">
+      <h2><span class="num">۱۳</span>خلاصهٔ دستورها</h2>
+<pre><code><span class="c"># Start</span>
+mkdir my-project &amp;&amp; cd my-project &amp;&amp; git init
+claude
+/gsd-new-project
+
+<span class="c"># For each phase</span>
+/gsd-discuss-phase 1
+/gsd-plan-phase 1
+/gsd-execute-phase 1
+/gsd-verify-work 1
+
+<span class="c"># Test</span>
+npm run dev            <span class="c"># http://localhost:3000</span>
+npm run build
+
+<span class="c"># Publish</span>
+git push               <span class="c"># main = production on Vercel</span>
+
+<span class="c"># Evolve</span>
+/gsd-quick ...         <span class="c"># small change</span>
+/gsd-new-milestone     <span class="c"># new version</span>
+
+<span class="c"># Find your way</span>
+/gsd-progress          <span class="c"># where am I, what next</span>
+/gsd-help              <span class="c"># all commands</span></code></pre>
+      <h3>۵ قانون طلایی</h3>
+      <ol>
+        <li>کلیدهای محرمانه در <code>.env.local</code>، هرگز روی GitHub.</li>
+        <li>پیش از push روی <code>main</code>، روی رایانهٔ خودتان (یا پیش‌نمایش) آزمایش کنید.</li>
+        <li>تغییر کوچک ← <code>/gsd-quick</code>. قابلیت بزرگ ← milestone.</li>
+        <li>زیاد push کنید: هر commit یک نقطهٔ بازگشت است.</li>
+        <li>حافظهٔ پروژه در فایل‌هاست، نه در هوش مصنوعی.</li>
+      </ol>
+    </section>
+
+    <footer>این آموزش خودش با Claude Code و GSD ساخته شده، با HTML/CSS ساده، و روی Vercel منتشر شده است. آخرین به‌روزرسانی: دسامبر ۲۰۲۶.</footer>
+  </main>
+</div>
+</body>
+</html>

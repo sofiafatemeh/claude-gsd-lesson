@@ -1,0 +1,8 @@
+{
+  "mode": "yolo",
+  "granularity": "coarse",
+  "model_profile": "budget",
+  "commit_docs": true,
+  "parallelization": false,
+  "workflow": { "research": false, "plan_check": false, "verifier": false }
+}

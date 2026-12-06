@@ -32,7 +32,7 @@ header h1 { font-size: 2.2rem; line-height: 1.2; margin: 0 0 12px; }
 header p { color: var(--doux); font-size: 1.1rem; margin-top: 0; }
 section { padding-top: 28px; border-top: 1px solid var(--bord); margin-top: 40px; }
 h2 { font-size: 1.55rem; margin: 0 0 12px; }
-h2 .num { color: var(--accent); margin-right: 8px; }
+h2 .num { color: var(--accent); margin-inline-end: 8px; }
 h3 { font-size: 1.1rem; margin: 24px 0 8px; }
 a { color: var(--accent); }
 code {
@@ -61,7 +61,8 @@ th { background: #f3eee7; }
 footer { margin-top: 60px; color: var(--doux); font-size: 14px; }
 /* Mobile : le sommaire passe au-dessus */
 @media (max-width: 860px) {
-  .page { grid-template-columns: 1fr; }
+  .page { grid-template-columns: minmax(0, 1fr); }
+  table { display: block; overflow-x: auto; }
   nav { position: static; height: auto; border-inline-end: 0; border-bottom: 1px solid var(--bord); }
   main { padding: 24px 18px 60px; }
 }
@@ -75,3 +76,19 @@ pre, .flow { direction: ltr; text-align: left; }
 /* Police persane */
 [dir="rtl"] body { font-family: Vazirmatn, Tahoma, system-ui, sans-serif; line-height: 1.9; }
 .box ul { margin: 4px 0 0; padding-inline-start: 20px; }
+/* Bouton « copier » des blocs de code */
+pre { position: relative; }
+.copy-btn {
+  position: absolute; top: 8px; right: 8px;
+  background: #3a3a44; color: #e8e6e3; border: 0; border-radius: 5px;
+  padding: 3px 9px; font: 12px system-ui, sans-serif; cursor: pointer; opacity: .75;
+}
+.copy-btn:hover { opacity: 1; }
+/* Évite que les tableaux et le code élargissent la page */
+main { min-width: 0; }
+code { overflow-wrap: anywhere; }
+pre code { overflow-wrap: normal; }
+/* Numérotation persane du sommaire */
+[dir="rtl"] nav ol { list-style-type: persian; }
+/* En persan, le code et les chemins restent lisibles de gauche à droite */
+[dir="rtl"] code, [dir="rtl"] bdi { direction: ltr; unicode-bidi: isolate; }

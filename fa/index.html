@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>آموزش: ساخت وب‌سایت با Claude Code و GSD</title>
+  <title>آموزش: ساخت وب‌سایت یا وب‌اپلیکیشن با Claude Code و GSD</title>
   <meta name="description" content="آموزشی ساده برای ساخت و انتشار یک پروژهٔ وب با Claude Code، GSD، GitHub و Vercel.">
   <!-- Police persane Vazirmatn -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,24 +21,31 @@
     <strong>فهرست</strong>
     <ol>
       <li><a href="#power">چرا GSD همه‌چیز را عوض می‌کند</a></li>
+      <li><a href="#install">نصب Claude Code</a></li>
       <li><a href="#principle">اصل کار</a></li>
       <li><a href="#tools">ابزارها</a></li>
       <li><a href="#stack">انتخاب فناوری</a></li>
+      <li><a href="#webapps">فقط وب‌سایت نیست: وب‌اپلیکیشن‌های واقعی</a></li>
+      <li><a href="#costs">هزینه‌اش چقدر است؟</a></li>
       <li><a href="#gsd">ساخت پروژه با GSD</a></li>
-      <li><a href="#secrets">اطلاعات محرمانه: ‎.env.local</a></li>
+      <li><a href="#walkthrough">گام‌به‌گام: اولین پروژهٔ شما در ۳۰ دقیقه</a></li>
+      <li><a href="#secrets">اطلاعات محرمانه: فایل <bdi>.env.local</bdi></a></li>
       <li><a href="#local">آزمایش روی localhost:3000</a></li>
       <li><a href="#git">GitHub و push</a></li>
       <li><a href="#vercel">انتشار با Vercel</a></li>
-      <li><a href="#evolve">توسعهٔ بعدی: quick یا milestone</a></li>
+      <li><a href="#evolve">توسعهٔ بعدی: quick یا milestone؟</a></li>
       <li><a href="#tokens">محدودیت توکن‌ها</a></li>
       <li><a href="#independence">وابسته نبودن به یک هوش مصنوعی</a></li>
+      <li><a href="#tips">ترفندهایی برای سریع‌تر پیش رفتن</a></li>
+      <li><a href="#errors">خطاهای رایج</a></li>
+      <li><a href="#glossary">واژه‌نامه</a></li>
       <li><a href="#cheatsheet">خلاصهٔ دستورها</a></li>
     </ol>
   </nav>
 
   <main>
     <header>
-      <h1>ساخت وب‌سایت با Claude Code و GSD</h1>
+      <h1>ساخت وب‌سایت یا وب‌اپلیکیشن با Claude Code و GSD</h1>
       <p>آموزشی کوتاه برای رسیدن از یک ایده به یک سایت آنلاین: یک هوش مصنوعی که کد می‌نویسد، یک روش که کار را منظم نگه می‌دارد، GitHub که تاریخچه را نگه می‌دارد و Vercel که سایت را منتشر می‌کند. مثال اصلی این آموزش <b>salsaloca2k26</b> است، سایت یک انجمن سالسا در استراسبورگ که کاملاً به همین روش ساخته شده است.</p>
     </header>
 
@@ -65,9 +72,49 @@
       <div class="box tip"><b>تقسیم نقش‌ها</b>شما: تصمیم می‌گیرید، آزمایش می‌کنید، تأیید می‌کنید. GSD و Claude: برنامه‌ریزی، کدنویسی، بررسی و مستندسازی.</div>
     </section>
 
+    <!-- نصب Claude Code -->
+    <section id="install">
+      <h2><span class="num">۲</span>نصب Claude Code</h2>
+      <h3>پیش‌نیازها</h3>
+      <ul>
+        <li>رایانه‌ای با macOS، Linux یا Windows (در Windows بهتر است از <b>WSL</b> استفاده کنید، یک لینوکس داخل ویندوز)، یا یک VPS.</li>
+        <li>یک <b>ترمینال</b> (Terminal در مک، Ubuntu/WSL در ویندوز).</li>
+        <li><b>Git</b> نصب‌شده (برای بررسی: <code>git --version</code>).</li>
+        <li><b>Node.js</b> نسخهٔ ۱۸ یا بالاتر (<code>node --version</code>): برای npm، Next.js و GSD لازم است.</li>
+        <li>یک حساب <b>Claude Pro یا Max</b> (یا حساب API که بر اساس مصرف هزینه می‌گیرد).</li>
+      </ul>
+      <h3>نصب</h3>
+<pre><code><span class="c"># Mac / Linux / WSL: official installer</span>
+curl -fsSL https://claude.ai/install.sh | bash
+
+<span class="c"># Windows (PowerShell)</span>
+irm https://claude.ai/install.ps1 | iex
+
+<span class="c"># Or with npm</span>
+npm install -g @anthropic-ai/claude-code
+
+<span class="c"># Check</span>
+claude --version
+claude doctor        <span class="c"># installation diagnostics</span>
+
+<span class="c"># Install GSD (once)</span>
+npx get-shit-done-cc@latest</code></pre>
+      <p>اولین بار که <code>claude</code> را اجرا می‌کنید، پیوندی در مرورگر باز می‌شود تا وارد حساب خود شوید.</p>
+      <h3>مشکلات رایج هنگام نصب</h3>
+      <table>
+        <tr><th>نشانه</th><th>راه‌حل</th></tr>
+        <tr><td><code>claude: command not found</code></td><td>ترمینال را ببندید و دوباره باز کنید. اگر درست نشد، پوشهٔ نصب در <code>PATH</code> نیست: <code>claude doctor</code> یا اجرای دوبارهٔ نصب‌کننده راهنمایی‌تان می‌کند.</td></tr>
+        <tr><td><code>EACCES: permission denied</code> با npm</td><td>از <code>sudo</code> استفاده نکنید. از نصب‌کنندهٔ رسمی استفاده کنید یا npm را طوری تنظیم کنید که در پوشهٔ شخصی شما نصب کند (<code>npm config set prefix ~/.npm-global</code>).</td></tr>
+        <tr><td>نسخهٔ Node.js قدیمی است</td><td>یک نسخهٔ تازه با <code>nvm</code> نصب کنید (<code>nvm install --lts</code>).</td></tr>
+        <tr><td>ورود روی VPS ممکن نیست (مرورگر ندارد)</td><td>پیوندی را که در ترمینال نمایش داده می‌شود کپی کنید، روی گوشی یا رایانه باز کنید و کد دریافتی را برگردانید و بچسبانید.</td></tr>
+        <tr><td>صورت‌حساب API غیرمنتظره</td><td>اگر متغیر <code>ANTHROPIC_API_KEY</code> روی دستگاه وجود داشته باشد، Claude Code از آن استفاده می‌کند و به‌جای اشتراک، بر اساس مصرف هزینه می‌گیرد. برای استفاده از اشتراک، آن را حذف کنید.</td></tr>
+        <tr><td>ویندوز: همه‌چیز کند است</td><td>در WSL پروژه‌ها را در سیستم فایل لینوکس (<code>~/projects</code>) نگه دارید، نه در <code>/mnt/c/</code>.</td></tr>
+      </table>
+    </section>
+
     <!-- 2 -->
     <section id="principle">
-      <h2><span class="num">۲</span>اصل کار</h2>
+      <h2><span class="num">۳</span>اصل کار</h2>
       <p>دیگر خط‌به‌خط کد نمی‌نویسید: آنچه را می‌خواهید <b>توصیف</b> می‌کنید و هوش مصنوعی کد را می‌نویسد. خطر این است که هوش مصنوعی به هر سمتی برود، تصمیم‌ها را فراموش کند یا چیزی را که کار می‌کرد خراب کند. GSD جلوی این را می‌گیرد.</p>
       <table>
         <tr><th>نقش</th><th>ابزار</th><th>تشبیه</th></tr>
@@ -81,7 +128,7 @@
 
     <!-- 3 -->
     <section id="tools">
-      <h2><span class="num">۳</span>ابزارها</h2>
+      <h2><span class="num">۴</span>ابزارها</h2>
       <h3>Claude Code</h3>
       <p>دستیاری که در ترمینال اجرا می‌شود. فایل‌های شما را می‌خواند، دستور اجرا می‌کند و کد می‌نویسد. با Node.js نصب می‌شود:</p>
 <pre><code>npm install -g @anthropic-ai/claude-code
@@ -101,7 +148,7 @@ claude          <span class="c"># starts the assistant in the project folder</sp
 
     <!-- 4 -->
     <section id="stack">
-      <h2><span class="num">۴</span>انتخاب فناوری</h2>
+      <h2><span class="num">۵</span>انتخاب فناوری</h2>
       <p>فناوری درست، ساده‌ترین فناوری‌ای است که نیاز را پوشش دهد. وقتی با هوش مصنوعی کار می‌کنید، فناوری‌های <b>پرکاربرد</b> را هم انتخاب کنید: آن‌ها را بهتر می‌شناسد و کمتر اشتباه می‌کند.</p>
       <table>
         <tr><th>نیاز</th><th>فناوری پیشنهادی</th><th>مثال</th></tr>
@@ -115,9 +162,77 @@ claude          <span class="c"># starts the assistant in the project folder</sp
       <div class="box tip"><b>نکته</b>تنهایی انتخاب نکنید: نیازتان را برای Claude توضیح دهید و بخواهید دو یا سه گزینه را با مزایا و معایبشان مقایسه کند. GSD هم در مرحلهٔ پژوهش همین کار را می‌کند.</div>
     </section>
 
+    <!-- وب‌اپلیکیشن‌ها -->
+    <section id="webapps">
+      <h2><span class="num">۶</span>فقط وب‌سایت نیست: وب‌اپلیکیشن‌های واقعی</h2>
+      <p>یک <b>وب‌سایت</b> اطلاعات نشان می‌دهد. یک <b>وب‌اپلیکیشن</b> برنامه‌ای است که در مرورگر کار می‌کند: حساب کاربری، پایگاه‌داده، محاسبه، هوش مصنوعی، فایل، اعلان… مثل یک سایت باز می‌شود اما مثل یک نرم‌افزار کار می‌کند. حتی می‌توان آن را روی صفحهٔ اصلی گوشی یا تبلت نصب کرد (<b>PWA</b>).</p>
+      <p>با Claude Code و GSD می‌توان وب‌اپلیکیشن‌های قدرتمند ساخت، با کنار هم گذاشتن <b>قطعه‌هایی که برای شروع رایگان‌اند</b> و با چند کلیک به Vercel وصل می‌شوند.</p>
+
+      <h3>جعبه‌ابزار اطراف Vercel</h3>
+      <table>
+        <tr><th>نیاز</th><th>قطعه</th><th>برای شروع رایگان؟</th></tr>
+        <tr><td>میزبانی، کد سمت سرور، کارهای زمان‌بندی‌شده</td><td>Vercel (Functions، Cron Jobs)</td><td>✅</td></tr>
+        <tr><td>نگهداری فایل (PDF، عکس، ویدیو)</td><td>Vercel Blob</td><td>✅ (با سهمیه)</td></tr>
+        <tr><td>پایگاه‌دادهٔ PostgreSQL</td><td>Neon یا Supabase (از طریق Vercel Marketplace)</td><td>✅</td></tr>
+        <tr><td>حافظهٔ موقت، شمارنده، صف</td><td>Upstash Redis (Marketplace)</td><td>✅</td></tr>
+        <tr><td>حساب کاربری و ورود</td><td>Auth.js (NextAuth)، better-auth، Clerk</td><td>✅</td></tr>
+        <tr><td>ایمیل</td><td>Resend</td><td>✅ (سهمیهٔ ماهانه)</td></tr>
+        <tr><td>پرداخت</td><td>Stripe</td><td>✅ (کارمزد هر فروش)</td></tr>
+        <tr><td>محتوای قابل ویرایش بدون کد</td><td>Sanity</td><td>✅</td></tr>
+        <tr><td>آمار بازدید با احترام به حریم خصوصی</td><td>Vercel Web Analytics، Plausible</td><td>✅ / پولی</td></tr>
+        <tr><td>جلوگیری از ربات‌ها در فرم‌ها</td><td>Cloudflare Turnstile</td><td>✅</td></tr>
+        <tr><td>نمودار</td><td>Recharts</td><td>✅ (کتابخانهٔ آزاد)</td></tr>
+        <tr><td>برنامهٔ قابل نصب و آفلاین</td><td>PWA (Serwist)</td><td>✅</td></tr>
+        <tr><td>چندزبانه</td><td>next-intl</td><td>✅</td></tr>
+        <tr><td>هوش مصنوعی داخل برنامه</td><td>API Claude (تصویر، متن)، API OpenAI</td><td>پولی بر اساس مصرف</td></tr>
+        <tr><td>هوش مصنوعی مستقیم در مرورگر</td><td>MediaPipe (تشخیص حالت بدن)، tesseract.js (خواندن متن داخل تصویر)</td><td>✅ (روی دستگاه کاربر اجرا می‌شود)</td></tr>
+        <tr><td>داده‌های بیرونی</td><td>APIهای عمومی (Lichess، Google Sheets…)</td><td>✅ اغلب</td></tr>
+      </table>
+      <div class="box tip"><b>Vercel Marketplace</b>در پروژهٔ Vercel، زبانهٔ <i>Storage</i> یا <i>Integrations</i>: با یک کلیک پایگاه‌دادهٔ Neon، Supabase یا Redis اضافه می‌کنید و متغیرهای محیطی (<code>DATABASE_URL</code>…) خودکار ساخته می‌شوند. سپس <code>vercel env pull .env.local</code> و Claude می‌تواند از آن استفاده کند.</div>
+
+      <h3>نمونه‌های واقعی، همه ساخته‌شده با Claude Code</h3>
+      <table>
+        <tr><th>پروژه</th><th>چیست</th><th>قطعه‌های به‌کاررفته</th></tr>
+        <tr><td><b>salsaloca</b></td><td>سایت و پنل مدیریت یک انجمن: عضویت، پرداخت، فاکتور، حسابداری</td><td>Next.js، Sanity، Supabase، Prisma، Stripe، Resend، Vercel Blob، Cron، Turnstile</td></tr>
+        <tr><td><b>soso-quest</b></td><td>بازی آموزشی برای کودکان (نقشهٔ گنج، ۶ درس)، نصب‌شده روی iPad</td><td>Next.js، PWA (Serwist)</td></tr>
+        <tr><td><b>coachia</b></td><td>مربی ورزشی هوشمند: تحلیل تمرین، تغذیه، عکس‌های پیشرفت و ویدیوی حرکات</td><td>Next.js، Claude Vision، MediaPipe، tesseract.js، Prisma، Vercel Blob، Recharts، Resend</td></tr>
+        <tr><td><b>journal-sante</b></td><td>دفترچهٔ وعده‌های غذایی، درشت‌مغذی‌ها و مکمل‌ها، همراه با نمودار</td><td>Next.js، Neon، Recharts، Zod، <b>API باز برای دستیارهای هوش مصنوعی</b> (طرح OpenAPI)</td></tr>
+        <tr><td><b>library-app</b></td><td>کتابخانهٔ دیجیتال: نگهداری، جست‌وجو و خواندن کتاب‌های PDF</td><td>Next.js، PostgreSQL، Prisma، Vercel Blob، خواندن PDF</td></tr>
+        <tr><td><b>chess-openings-lab</b></td><td>یادگیری گشایش‌های شطرنج با حرکت‌های استادبزرگ‌ها</td><td>React + Vite، chess.js، API Lichess (رایگان، بدون کلید) — <a href="https://chess-openings-omega.vercel.app">دیدن برنامه</a></td></tr>
+        <tr><td><b>rgpd-cleanup</b></td><td>مدیریت درخواست‌های حذف داده‌های شخصی (GDPR)</td><td>Next.js، NextAuth، Neon، Prisma، Resend</td></tr>
+        <tr><td>پروندهٔ سرمایه‌گذاری</td><td>پایگاه دانش دوزبانه (انگلیسی/فارسی) با رمز عبور</td><td>Next.js، MDX، next-intl، جست‌وجوی متنی (Fuse.js)</td></tr>
+        <tr><td><b>cryptolascar</b></td><td>ربات تحلیل بازار که گزارش‌های خودکار می‌سازد</td><td>Python، کارهای زمان‌بندی‌شده، تولید گزارش</td></tr>
+      </table>
+
+      <h3>برنامه‌هایی که با هم حرف می‌زنند</h3>
+      <p>یک وب‌اپلیکیشن می‌تواند <b>API</b> خودش را داشته باشد. journal-sante یکی منتشر کرده که با طرح OpenAPI توصیف شده است: یک دستیار هوش مصنوعی (یک GPT سفارشی، Claude…) می‌تواند فقط با گفت‌وگو یک وعدهٔ غذایی ثبت کند، و coachia داده‌های تغذیه را برای تحلیل‌هایش از آن می‌خواند. این‌طور یک اکوسیستم شخصی کوچک می‌سازید که در آن هر برنامه یک کار را خوب انجام می‌دهد.</p>
+      <div class="box ex"><b>فقط JavaScript نیست</b>cryptolascar با Python نوشته شده و به‌صورت کار زمان‌بندی‌شده اجرا می‌شود. فناوری به نیاز بستگی دارد: Next.js برای وب‌اپلیکیشن، Python برای تحلیل داده و ربات‌ها. Claude Code و GSD در هر دو حالت به یک شکل کار می‌کنند.</div>
+      <div class="box warn"><b>رایگان… تا یک حدی</b>طرح‌های رایگان سهمیه دارند (فضا، تعداد درخواست، ایمیل). برای پروژهٔ شخصی یا شروع کار عالی است. وقتی برنامه بزرگ یا تجاری شد، طرح‌های پولی را در نظر بگیرید (بخش هزینه‌ها).</div>
+    </section>
+
+
+    <!-- هزینه‌ها -->
+    <section id="costs">
+      <h2><span class="num">۷</span>هزینه‌اش چقدر است؟</h2>
+      <p>با هزینهٔ خیلی کم می‌توان شروع کرد. ارقام تقریبی تا پایان ۲۰۲۶؛ چون قیمت‌ها تغییر می‌کنند، در سایت‌های رسمی بررسی کنید:</p>
+      <table>
+        <tr><th>مورد</th><th>قیمت تقریبی</th><th>توضیح</th></tr>
+        <tr><td>Claude Pro</td><td>حدود ۲۰ دلار در ماه</td><td>برای پروژه‌های کوچک و <code>/gsd-quick</code> کافی است.</td></tr>
+        <tr><td>Claude Max</td><td>حدود ۱۰۰ تا ۲۰۰ دلار در ماه</td><td>برای اجرای پشت‌سرهم فازهای کامل GSD بدون انتظار.</td></tr>
+        <tr><td>GitHub</td><td>رایگان</td><td>مخزن‌های عمومی و خصوصی.</td></tr>
+        <tr><td>Vercel Hobby</td><td>رایگان</td><td>فقط برای استفادهٔ شخصی و غیرتجاری.</td></tr>
+        <tr><td>Vercel Pro</td><td>حدود ۲۰ دلار در ماه برای هر عضو</td><td>از وقتی فعالیت تجاری (فروش، پرداخت) وجود دارد.</td></tr>
+        <tr><td>نام دامنه</td><td>حدود ۱۰ تا ۱۵ یورو در سال</td><td>مثلاً <code>mysite.com</code>، در Vercel وصل می‌شود.</td></tr>
+        <tr><td>پایگاه‌داده، CMS، ایمیل</td><td>برای شروع رایگان</td><td>Supabase، Sanity و Resend طرح‌های رایگان سخاوتمندانه دارند.</td></tr>
+        <tr><td>پرداخت Stripe</td><td>کارمزد هر تراکنش</td><td>بدون اشتراک.</td></tr>
+        <tr><td>VPS (اختیاری)</td><td>حدود ۵ تا ۱۰ یورو در ماه</td><td>برای کار از هر جا، حتی از روی گوشی.</td></tr>
+      </table>
+      <div class="box tip"><b>اشتراک یا API؟</b>اشتراک قیمت ثابت و سهمیه دارد. API بر اساس توکن هزینه می‌گیرد: برای یک ربات یا اسکریپت مناسب است، اما یک جلسهٔ طولانی GSD می‌تواند سریع گران شود. برای یادگیری، اشتراک بگیرید.</div>
+    </section>
+
     <!-- 5 -->
     <section id="gsd">
-      <h2><span class="num">۵</span>ساخت پروژه با GSD</h2>
+      <h2><span class="num">۸</span>ساخت پروژه با GSD</h2>
       <p>یک پروژهٔ GSD به <b>milestone</b>ها (نسخه‌ها: v1.0، v1.1…) تقسیم می‌شود، هر milestone به <b>فاز</b>ها، و هر فاز به <b>برنامه</b>ها (کارهای کوچک). هر فاز همیشه همین چرخه را طی می‌کند:</p>
       <div class="flow">
         <span>/gsd-new-project</span><i>→</i>
@@ -148,9 +263,38 @@ claude          <span class="c"># starts the assistant in the project folder</sp
       <div class="box tip"><b>ادامهٔ کار پس از وقفه</b><code>/gsd-progress</code> می‌گوید کجای کار هستید و قدم بعدی چیست. <code>/gsd-pause-work</code> و <code>/gsd-resume-work</code> زمینهٔ کار را از یک جلسه به جلسهٔ بعد ذخیره و بازیابی می‌کنند.</div>
     </section>
 
+    <!-- گام‌به‌گام -->
+    <section id="walkthrough">
+      <h2><span class="num">۹</span>گام‌به‌گام: اولین پروژهٔ شما در ۳۰ دقیقه</h2>
+      <p>مثال: صفحه‌ای برای یک کارگاه رقص (برنامهٔ زمانی، قیمت‌ها، تماس). همین آموزش دقیقاً به همین شکل ساخته شده است.</p>
+      <h3>۱. ساخت پوشه و اجرای Claude (۲ دقیقه)</h3>
+<pre><code>mkdir dance-workshop &amp;&amp; cd dance-workshop
+git init
+claude</code></pre>
+      <h3>۲. توصیف پروژه (۵ دقیقه)</h3>
+<pre><code>/gsd-new-project A simple page for my dance workshop:
+introduction, schedule, prices, contact form. Plain HTML/CSS,
+mobile first. I want to go fast: a single phase, no research.</code></pre>
+      <p>می‌توانید درخواست را به فارسی هم بنویسید. به پرسش‌ها پاسخ دهید. GSD پوشهٔ <code>.planning/</code> را با پروژه و نقشهٔ راه می‌سازد.</p>
+      <h3>۳. برنامه‌ریزی و ساخت (۱۰ دقیقه)</h3>
+<pre><code>/gsd-plan-phase 1
+/gsd-execute-phase 1</code></pre>
+      <h3>۴. دیدن نتیجه (۳ دقیقه)</h3>
+<pre><code>npx serve .      <span class="c"># then open the address shown (for Next.js: npm run dev)</span></code></pre>
+      <p>چیزی درست نیست؟ از صفحه عکس بگیرید و به Claude نشان دهید (بخش ترفندها).</p>
+      <h3>۵. فرستادن به GitHub (۲ دقیقه)</h3>
+<pre><code>gh repo create dance-workshop --public --source=. --push</code></pre>
+      <h3>۶. انتشار (۳ دقیقه)</h3>
+<pre><code>vercel --prod</code></pre>
+      <p>یا مخزن را در vercel.com وارد کنید تا هر push سایت را به‌روز کند.</p>
+      <h3>۷. اولین تغییر (۵ دقیقه)</h3>
+<pre><code>/gsd-quick put the prices in a table and add an Instagram link
+git push         <span class="c"># the site updates by itself</span></code></pre>
+    </section>
+
     <!-- 6 -->
     <section id="secrets">
-      <h2><span class="num">۶</span>اطلاعات محرمانه: فایل ‎.env.local</h2>
+      <h2><span class="num">۱۰</span>اطلاعات محرمانه: فایل <bdi>.env.local</bdi></h2>
       <p>سایت شما برای ارتباط با سرویس‌ها (Stripe، پایگاه‌داده، ایمیل…) به <b>کلید</b> نیاز دارد. این کلیدها به پول و داده‌های شما دسترسی می‌دهند: <b>هرگز</b> نباید روی GitHub قرار بگیرند.</p>
       <h3>قانون سه فایل</h3>
       <table>
@@ -189,20 +333,20 @@ vercel env add RESEND_API_KEY  <span class="c"># adds a new variable</span></cod
 
     <!-- 7 -->
     <section id="local">
-      <h2><span class="num">۷</span>آزمایش روی localhost:3000</h2>
+      <h2><span class="num">۱۱</span>آزمایش روی localhost:3000</h2>
       <p>پیش از انتشار، روی رایانهٔ خودتان آزمایش می‌کنید. <code>localhost</code> یعنی «همین رایانه» و <code>3000</code> شمارهٔ درگاه (پورت) پیش‌فرض Next.js است.</p>
 <pre><code>npm install      <span class="c"># installs dependencies (once)</span>
 npm run dev      <span class="c"># starts the development server</span>
 <span class="c"># → open http://localhost:3000 in the browser</span></code></pre>
       <p>هر تغییر در کد فوراً در مرورگر دیده می‌شود. برای توقف: <code>Ctrl + C</code>.</p>
-      <div class="box tip"><b>روی VPS کار می‌کنید؟</b>localhost سرور، رایانهٔ شما نیست. دو راه دارید: تونل SSH (<code>ssh -L 3000:localhost:3000 user@server</code> و بعد باز کردن localhost:3000 روی رایانهٔ خودتان)، یا ساده‌تر، push روی یک شاخه و دیدن <b>پیش‌نمایش Vercel</b> (بخش ۹).</div>
+      <div class="box tip"><b>روی VPS کار می‌کنید؟</b>localhost سرور، رایانهٔ شما نیست. دو راه دارید: تونل SSH (<code>ssh -L 3000:localhost:3000 user@server</code> و بعد باز کردن localhost:3000 روی رایانهٔ خودتان)، یا ساده‌تر، push روی یک شاخه و دیدن <b>پیش‌نمایش Vercel</b> (بخش <a href="#vercel">Vercel</a>).</div>
       <p>پیش از انتشار، بررسی کنید که نسخهٔ نهایی هم ساخته می‌شود:</p>
 <pre><code>npm run build    <span class="c"># if it fails here, it will fail on Vercel</span></code></pre>
     </section>
 
     <!-- 8 -->
     <section id="git">
-      <h2><span class="num">۸</span>GitHub و push</h2>
+      <h2><span class="num">۱۲</span>GitHub و push</h2>
       <p><b>Git</b> از پروژهٔ شما «عکس» می‌گیرد (همان <b>commit</b>ها). <b>GitHub</b> این عکس‌ها را آنلاین نگه می‌دارد. <b>push</b> یعنی فرستادن commitهای محلی به GitHub.</p>
 <pre><code>git init                         <span class="c"># starts the history (once)</span>
 gh repo create my-project --public --source=. --push   <span class="c"># creates the GitHub repo</span>
@@ -225,7 +369,7 @@ docs(phase-19): complete phase execution</code></pre>
 
     <!-- 9 -->
     <section id="vercel">
-      <h2><span class="num">۹</span>انتشار با Vercel</h2>
+      <h2><span class="num">۱۳</span>انتشار با Vercel</h2>
       <p>Vercel به مخزن GitHub شما وصل می‌شود. از آن به بعد، <b>هر push یک انتشار خودکار را آغاز می‌کند</b>.</p>
       <table>
         <tr><th>اگر push کنید روی…</th><th>Vercel می‌سازد…</th></tr>
@@ -244,7 +388,7 @@ vercel --prod   <span class="c"># publishes to production</span></code></pre>
 
     <!-- 10 -->
     <section id="evolve">
-      <h2><span class="num">۱۰</span>توسعهٔ بعدی: quick یا milestone؟</h2>
+      <h2><span class="num">۱۴</span>توسعهٔ بعدی: quick یا milestone؟</h2>
       <p>وقتی نسخهٔ اول آنلاین شد، همیشه چیزی برای افزودن هست. GSD دو مسیر پیشنهاد می‌کند:</p>
       <table>
         <tr><th></th><th><code>/gsd-quick</code></th><th><code>/gsd-new-milestone</code></th></tr>
@@ -261,7 +405,7 @@ vercel --prod   <span class="c"># publishes to production</span></code></pre>
 
     <!-- 11 -->
     <section id="tokens">
-      <h2><span class="num">۱۱</span>محدودیت توکن‌ها</h2>
+      <h2><span class="num">۱۵</span>محدودیت توکن‌ها</h2>
       <p><b>توکن</b> تکه‌ای از یک کلمه است (تقریباً ۳ تا ۴ حرف). هرچه Claude می‌خواند و می‌نویسد با توکن شمرده می‌شود. دو محدودیت را باید بشناسید:</p>
       <h3>۱. پنجرهٔ زمینه (context)</h3>
       <p>این «حافظهٔ کاری» یک گفت‌وگو است. وقتی پر شود، Claude محتوای قدیمی را خلاصه می‌کند و ممکن است جزئیاتی از دست برود. به همین دلیل GSD همه‌چیز را در <code>.planning/</code> می‌نویسد و <b>ایجنت</b>های جداگانه اجرا می‌کند: هر ایجنت با زمینه‌ای تمیز شروع می‌کند و فقط آنچه لازم دارد را می‌خواند.</p>
@@ -280,7 +424,7 @@ vercel --prod   <span class="c"># publishes to production</span></code></pre>
 
     <!-- 12 -->
     <section id="independence">
-      <h2><span class="num">۱۲</span>وابسته نبودن به یک هوش مصنوعی</h2>
+      <h2><span class="num">۱۶</span>وابسته نبودن به یک هوش مصنوعی</h2>
       <p>مزیت بزرگ این روش: <b>هیچ‌چیز داخل Claude زندانی نیست</b>. همه‌چیز در فایل‌های متنی استاندارد و روی GitHub است.</p>
       <table>
         <tr><th>آنچه نگه می‌دارید</th><th>کجا</th><th>قابل خواندن برای</th></tr>
@@ -297,9 +441,114 @@ Tell me where the project stands and propose the next step.</code></pre>
       <div class="box ex"><b>در عمل</b>یک سرور می‌تواند چند مدل (Claude، GLM، GPT…) را روی همان پوشه‌ها به کار بگیرد، چون حافظهٔ پروژه در فایل‌هاست، نه در هوش مصنوعی.</div>
     </section>
 
+    <!-- ترفندها -->
+    <section id="tips">
+      <h2><span class="num">۱۷</span>ترفندهایی برای سریع‌تر پیش رفتن</h2>
+
+      <h3>نشان دهید، توضیح ندهید: عکس از صفحه</h3>
+      <p>توضیح یک مشکل نمایشی وقت‌گیر است، اما یک تصویر آن را در یک ثانیه نشان می‌دهد. Claude عکس‌های صفحه را خیلی خوب می‌فهمد.</p>
+      <ul>
+        <li><b>در Claude Code، روی رایانهٔ خودتان</b>: تصویر را داخل ترمینال بکشید، یا کپی کنید و با <code>Ctrl + V</code> بچسبانید (حتی در مک).</li>
+        <li><b>Claude Code روی VPS</b>: نمی‌توان تصویر را در جلسهٔ راه دور چسباند. فایل را به سرور بفرستید (<code>scp screenshot.png user@server:~/</code>) و بعد بگویید: <i>«به <bdi>~/screenshot.png</bdi> نگاه کن»</i>.</li>
+        <li><b>از روی گوشی</b>: از سایت عکس بگیرید و به اپلیکیشن Claude (موبایل، وب یا دسکتاپ) بفرستید.</li>
+      </ul>
+
+      <h3>Claude وب / دسکتاپ در کنار Claude Code</h3>
+      <p>Claude Code کارگاه است: به فایل‌ها دست می‌زند. اپلیکیشن Claude (claude.ai یا نسخهٔ دسکتاپ) دفتر طراحی است: آنجا فکر می‌کنید و تصویر نشان می‌دهید، بدون هیچ خطری برای کد.</p>
+      <table>
+        <tr><th>موقعیت</th><th>در Claude وب / دسکتاپ</th><th>بعد در Claude Code</th></tr>
+        <tr><td>خطای ظاهری</td><td>عکس صفحه را بچسبانید: «چه مشکلی دارد؟ یک دستور دقیق برای اصلاحش بنویس»</td><td>دستور به‌دست‌آمده را بچسبانید</td></tr>
+        <tr><td>پیام خطای Vercel یا مرورگر</td><td>عکس خطا: «ساده توضیح بده و بگو چه باید بخواهم»</td><td><code>/gsd-debug</code> همراه با توضیح</td></tr>
+        <tr><td>ایدهٔ طراحی تازه</td><td>عکس یک طرح کاغذی یا سایتی که دوست دارید: «این چیدمان را توصیف کن»</td><td><code>/gsd-quick</code> همراه با توصیف</td></tr>
+        <tr><td>پروژهٔ تازه</td><td>دربارهٔ ایده گفت‌وگو کنید و بعد: «یک سند کامل از ایده برایم بنویس»</td><td><code>/gsd-new-project --auto @idea.md</code></td></tr>
+        <tr><td>فهمیدن یک مفهوم</td><td>«webhook چیست؟ برای یک مبتدی توضیح بده»</td><td>—</td></tr>
+      </table>
+      <div class="box warn"><b>خوب است بدانید</b>اشتراک Claude بین اپلیکیشن و Claude Code مشترک است: پیام‌های یکی برای دیگری هم حساب می‌شود. هرگز کلید محرمانه را در عکس یا پیام نگذارید.</div>
+
+      <h3>داخل Claude Code</h3>
+      <table>
+        <tr><th>میان‌بر</th><th>کار</th></tr>
+        <tr><td><code>Esc</code></td><td>Claude را فوراً متوقف می‌کند (وقتی راه اشتباه می‌رود).</td></tr>
+        <tr><td>دو بار <code>Esc</code></td><td>به یک پیام قبلی برمی‌گردد تا از همان‌جا دوباره شروع کنید.</td></tr>
+        <tr><td><code>Shift + Tab</code></td><td>حالت را عوض می‌کند: پذیرش خودکار تغییرات، یا حالت «plan» (فکر می‌کند و پیشنهاد می‌دهد بی‌آنکه چیزی را تغییر دهد).</td></tr>
+        <tr><td><code>! command</code></td><td>خودتان یک دستور shell اجرا می‌کنید و نتیجه در گفت‌وگو می‌ماند (مثلاً <code>! npm run build</code>).</td></tr>
+        <tr><td><code>@file</code></td><td>دقیقاً به یک فایل اشاره می‌کند: <i>«منو را در ‎<bdi>@app/layout.tsx</bdi> اصلاح کن»</i>.</td></tr>
+        <tr><td><code>claude -c</code></td><td>آخرین گفت‌وگو را پس از بستن ترمینال ادامه می‌دهد.</td></tr>
+        <tr><td><code>/model</code></td><td>مدل را عوض می‌کند: مدل قوی‌تر برای یک خطای سخت، مدل سبک‌تر برای بقیه.</td></tr>
+        <tr><td><code>/compact</code> یا <code>/clear</code></td><td>وقتی گفت‌وگو طولانی شد، خلاصه یا پاکش می‌کند.</td></tr>
+      </table>
+
+      <h3>درست درخواست کنید</h3>
+      <ul>
+        <li><b>انتظار / مشاهده</b>: «در موبایل منو باید جمع شود؛ الان از سمت راست بیرون می‌زند». خیلی بهتر از «منو خراب است».</li>
+        <li><b>هر بار یک درخواست</b>: چند درخواست کوچک بهتر از فهرستی ده‌تایی است.</li>
+        <li><b>نشانی بدهید</b>: صفحهٔ مربوط (<code>/courses</code>)، فایل، متن دقیق پیام خطا با کپی‌وچسباندن.</li>
+        <li><b>توضیح بخواهید</b>: «کاری را که کردی ساده توضیح بده». این‌طور یاد می‌گیرید.</li>
+        <li><b>دیکته کنید</b>: تایپ صوتی گوشی برای توصیف یک ایدهٔ طولانی خیلی خوب کار می‌کند.</li>
+      </ul>
+
+      <h3>هوشمندانه کار کنید</h3>
+      <ul>
+        <li><b>قوانین را ثبت کنید</b>: وقتی یک دستور را مدام تکرار می‌کنید، از Claude بخواهید آن را به <code>CLAUDE.md</code> اضافه کند.</li>
+        <li><b>پیش از عمومی کردن، نظر بگیرید</b>: پیوندهای پیش‌نمایش Vercel را می‌توان با دوستان یا تیم به اشتراک گذاشت.</li>
+        <li><b>تست بخواهید</b>: «تستی اضافه کن که بررسی کند فرم ثبت‌نام کار می‌کند». salsaloca تست‌های خودکار (Playwright) دارد که پیش از هر انتشار اجرا می‌شوند.</li>
+        <li><b>خطای سمج؟</b> پس از دو تلاش ناموفق: <code>/clear</code> و بعد <code>/gsd-debug</code> با عکس صفحه و متن دقیق خطا. یک زمینهٔ تازه اغلب گره را باز می‌کند.</li>
+        <li><b>از روی گوشی هدایت کنید</b>: با Claude Code روی VPS، یک پیام‌رسان (مثلاً ربات Telegram) یا یک جلسهٔ SSH روی گوشی کافی است تا از هر جا یک <code>/gsd-quick</code> اجرا کنید. salsaloca همین‌طور توسعه داده می‌شود.</li>
+      </ul>
+    </section>
+
+
+    <!-- خطاهای رایج -->
+    <section id="errors">
+      <h2><span class="num">۱۸</span>خطاهای رایج</h2>
+      <table>
+        <tr><th>مشکل</th><th>علت احتمالی</th><th>راه‌حل</th></tr>
+        <tr><td>روی رایانهٔ خودم کار می‌کند، اما build روی Vercel شکست می‌خورد</td><td>متغیر محیطی در Vercel نیست، یا نام فایل با حروف بزرگ/کوچک اشتباه (Vercel روی لینوکس است و به بزرگی و کوچکی حروف حساس است)</td><td><code>npm run build</code> را روی رایانهٔ خودتان اجرا کنید، <code>.env.example</code> را با متغیرهای Vercel مقایسه کنید، گزارش build را بخوانید</td></tr>
+        <tr><td>«Missing environment variable…»</td><td>متغیر در <code>.env.local</code> نیست</td><td><code>vercel env pull .env.local</code> و سپس <code>npm run dev</code> را دوباره اجرا کنید</td></tr>
+        <tr><td>«Port 3000 is already in use»</td><td>یک سرور قدیمی هنوز روشن است</td><td>Next.js خودش به پورت 3001 می‌رود، یا سرور قدیمی را ببندید: <code>npx kill-port 3000</code></td></tr>
+        <tr><td>سهمیه تمام شد / خطای 429</td><td>سقف اشتراک یا درخواست بیش از حد</td><td>صبر کنید تا بازهٔ زمانی تمدید شود، سپس <code>/gsd-resume-work</code></td></tr>
+        <tr><td><code>git push</code> رد شد (<i>fetch first</i>)</td><td>GitHub commitهایی دارد که شما ندارید</td><td><code>git pull --rebase</code> و سپس <code>git push</code></td></tr>
+        <tr><td>احراز هویت GitHub رد شد</td><td>وارد نشده‌اید یا توکن منقضی شده</td><td><code>gh auth login</code></td></tr>
+        <tr><td>سایت نسخهٔ قدیمی را نشان می‌دهد</td><td>حافظهٔ موقت مرورگر، یا انتشار ناموفق</td><td>بارگذاری کامل (<code>Ctrl + Shift + R</code>)، زبانهٔ Deployments در Vercel را بررسی کنید</td></tr>
+        <tr><td>Claude دور یک خطا می‌چرخد</td><td>زمینه پر از راه‌های اشتباه شده</td><td><code>/clear</code>، <code>/gsd-debug</code>، عکس صفحه، یا بازگشت به آخرین commit سالم</td></tr>
+        <tr><td>یک کلید محرمانه روی GitHub رفته است</td><td><code>.env.local</code> در <code>.gitignore</code> نیست</td><td><b>فوراً کلید را باطل کنید</b>. پاک کردنش از فایل کافی نیست: در تاریخچه باقی می‌ماند.</td></tr>
+      </table>
+    </section>
+
+
+    <!-- واژه‌نامه -->
+    <section id="glossary">
+      <h2><span class="num">۱۹</span>واژه‌نامه</h2>
+      <table>
+        <tr><th>واژه</th><th>معنی</th></tr>
+        <tr><td>ترمینال (Terminal)</td><td>پنجره‌ای که در آن به‌جای کلیک، دستور تایپ می‌کنید.</td></tr>
+        <tr><td>مخزن (Repository)</td><td>پوشهٔ پروژه که Git آن را دنبال می‌کند، و نسخهٔ آن روی GitHub.</td></tr>
+        <tr><td>Commit</td><td>یک «عکس» از پروژه در یک لحظه، همراه با یک پیام.</td></tr>
+        <tr><td>Push / Pull</td><td>فرستادن commitها به GitHub / گرفتن commitها از GitHub.</td></tr>
+        <tr><td>شاخه (Branch)</td><td>نسخه‌ای موازی از پروژه برای کار بدون دست زدن به <code>main</code>.</td></tr>
+        <tr><td>Build</td><td>تبدیل کد منبع به سایتی آمادهٔ ارائه.</td></tr>
+        <tr><td>انتشار (Deployment)</td><td>آنلاین کردن یک نسخه از سایت.</td></tr>
+        <tr><td>Production / Preview</td><td>سایت عمومی واقعی / نسخهٔ آزمایشی با نشانی موقت.</td></tr>
+        <tr><td>متغیر محیطی</td><td>تنظیمی (اغلب محرمانه) که از بیرون کد به سایت داده می‌شود، مثلاً <code>STRIPE_SECRET_KEY</code>.</td></tr>
+        <tr><td>توکن (هوش مصنوعی)</td><td>تکه‌ای از یک کلمه: واحد اندازه‌گیری آنچه هوش مصنوعی می‌خواند و می‌نویسد.</td></tr>
+        <tr><td>توکن (دسترسی)</td><td>با بالایی اشتباه نشود: کلیدی محرمانه که به یک سرویس دسترسی می‌دهد (مثلاً <code>ghp_…</code> برای GitHub).</td></tr>
+        <tr><td>API</td><td>دری که از آن یک برنامه با یک سرویس (Stripe، Claude…) حرف می‌زند.</td></tr>
+        <tr><td>فریم‌ورک (Framework)</td><td>جعبه‌ابزاری برای ساخت سایت (Next.js).</td></tr>
+        <tr><td>CMS</td><td>رابطی برای ویرایش محتوا بدون دست زدن به کد (Sanity).</td></tr>
+        <tr><td>پایگاه‌داده</td><td>جایی که داده‌ها (اعضا، پرداخت‌ها…) نگهداری می‌شوند.</td></tr>
+        <tr><td>localhost / پورت</td><td>رایانهٔ خودتان / شمارهٔ «در» یک سرویس (3000).</td></tr>
+        <tr><td>VPS</td><td>سرور اجاره‌ای، همیشه روشن، قابل دسترسی از راه دور.</td></tr>
+        <tr><td>Cron</td><td>کاری که در ساعت مشخص خودکار اجرا می‌شود.</td></tr>
+        <tr><td>Webhook</td><td>سرویسی که به سایت شما خبر می‌دهد اتفاقی افتاده (مثلاً Stripe: «پرداخت دریافت شد»).</td></tr>
+        <tr><td>ایجنت (Agent)</td><td>نمونه‌ای از Claude که برای یک کار مشخص و با زمینهٔ خودش اجرا می‌شود.</td></tr>
+        <tr><td>زمینه (Context)</td><td>هرچه هوش مصنوعی در طول یک گفت‌وگو «در ذهن» دارد.</td></tr>
+        <tr><td>Milestone / فاز / برنامه</td><td>در GSD: یک نسخه / یک مرحله از آن نسخه / یک کار کوچک در آن مرحله.</td></tr>
+      </table>
+    </section>
+
     <!-- 13 -->
     <section id="cheatsheet">
-      <h2><span class="num">۱۳</span>خلاصهٔ دستورها</h2>
+      <h2><span class="num">۲۰</span>خلاصهٔ دستورها</h2>
 <pre><code><span class="c"># Start</span>
 mkdir my-project &amp;&amp; cd my-project &amp;&amp; git init
 claude
@@ -338,5 +587,19 @@ git push               <span class="c"># main = production on Vercel</span>
     <footer>این آموزش خودش با Claude Code و GSD ساخته شده، با HTML/CSS ساده، و روی Vercel منتشر شده است. آخرین به‌روزرسانی: دسامبر ۲۰۲۶.</footer>
   </main>
 </div>
+<script>
+  // Ajoute un bouton « copier » à chaque bloc de code
+  document.querySelectorAll('pre').forEach(function (pre) {
+    var b = document.createElement('button');
+    b.className = 'copy-btn'; b.type = 'button'; b.textContent = 'کپی';
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(pre.querySelector('code').innerText).then(function () {
+        b.textContent = 'کپی شد!';
+        setTimeout(function () { b.textContent = 'کپی'; }, 1500);
+      });
+    });
+    pre.appendChild(b);
+  });
+</script>
 </body>
 </html>
